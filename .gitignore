@@ -1,0 +1,11 @@
+node_modules
+client/node_modules
+client/dist
+dist
+.env
+.env.*
+!.env.example
+prestamos.db
+prestamos.db-wal
+prestamos.db-shm
+.DS_Store
