@@ -50,9 +50,9 @@ export default function ClientProfileModal({ clientId, onClose, onUpdated, onNew
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#111827]/35 p-4 backdrop-blur-[2px]">
-      <div className="max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-xl border border-[#E5E5E0] bg-white shadow-xl">
-        <div className="flex items-start justify-between border-b border-[#E5E5E0] px-6 py-4">
+    <div className="fixed inset-0 z-50 flex items-end justify-center bg-[#111827]/35 p-0 backdrop-blur-[2px] sm:items-center sm:p-4">
+      <div className="max-h-[92dvh] w-full max-w-3xl overflow-y-auto rounded-t-2xl border border-[#E5E5E0] bg-white pb-[env(safe-area-inset-bottom)] shadow-xl sm:rounded-xl sm:pb-0">
+        <div className="sticky top-0 z-10 flex items-start justify-between border-b border-[#E5E5E0] bg-white px-4 py-3.5 sm:px-6 sm:py-4">
           <div>
             <div className="flex items-center gap-2.5">
               <h2 className="text-base font-semibold text-[#111827]">{profile.name}</h2>

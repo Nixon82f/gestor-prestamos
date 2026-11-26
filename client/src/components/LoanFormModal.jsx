@@ -112,9 +112,9 @@ export default function LoanFormModal({ clients, preselectedClientId = '', onClo
     'w-full rounded-lg border border-[#D4D4CE] bg-white px-3 py-2 text-sm text-[#111827] placeholder-[#9CA3AF] focus:border-[#111827] focus:outline-none transition';
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#111827]/35 p-4 backdrop-blur-[2px]">
-      <div className="max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-xl border border-[#E5E5E0] bg-white shadow-xl">
-        <div className="flex items-center justify-between border-b border-[#E5E5E0] px-6 py-4">
+    <div className="fixed inset-0 z-50 flex items-end justify-center bg-[#111827]/35 p-0 backdrop-blur-[2px] sm:items-center sm:p-4">
+      <div className="max-h-[92dvh] w-full max-w-xl overflow-y-auto rounded-t-2xl border border-[#E5E5E0] bg-white pb-[env(safe-area-inset-bottom)] shadow-xl sm:rounded-xl sm:pb-0">
+        <div className="sticky top-0 z-10 flex items-center justify-between border-b border-[#E5E5E0] bg-white px-4 py-3.5 sm:px-6 sm:py-4">
           <div>
             <h2 className="text-base font-semibold text-[#111827]">Registrar préstamo</h2>
             <p className="text-xs text-[#6B7280]">Define las condiciones iniciales y revisa el cálculo.</p>

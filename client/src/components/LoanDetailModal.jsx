@@ -166,9 +166,9 @@ export default function LoanDetailModal({ loanId, onClose, onUpdated }) {
     'w-full rounded-lg border border-[#D4D4CE] bg-white px-2.5 py-1.5 text-xs text-[#111827] focus:border-[#111827] focus:outline-none';
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#111827]/35 p-4 backdrop-blur-[2px]">
-      <div className="max-h-[92vh] w-full max-w-4xl overflow-y-auto rounded-xl border border-[#E5E5E0] bg-white shadow-xl">
-        <div className="flex items-start justify-between border-b border-[#E5E5E0] px-6 py-4">
+    <div className="fixed inset-0 z-50 flex items-end justify-center bg-[#111827]/35 p-0 backdrop-blur-[2px] sm:items-center sm:p-4">
+      <div className="max-h-[92dvh] w-full max-w-4xl overflow-y-auto rounded-t-2xl border border-[#E5E5E0] bg-white pb-[env(safe-area-inset-bottom)] shadow-xl sm:rounded-xl sm:pb-0">
+        <div className="sticky top-0 z-10 flex items-start justify-between border-b border-[#E5E5E0] bg-white px-4 py-3.5 sm:px-6 sm:py-4">
           <div>
             <h2 className="text-base font-semibold text-[#111827]">{detail.client_name}</h2>
             <p className="text-xs text-[#6B7280]">
@@ -755,8 +755,8 @@ export default function LoanDetailModal({ loanId, onClose, onUpdated }) {
       </div>
 
       {selectedReceipt && (
-        <div className="fixed inset-0 z-60 flex items-center justify-center bg-[#111827]/45 p-4 backdrop-blur-[2px]">
-          <div className="w-full max-w-md rounded-xl border border-[#E5E5E0] bg-white p-6 shadow-2xl">
+        <div className="fixed inset-0 z-60 flex items-end justify-center bg-[#111827]/45 p-0 backdrop-blur-[2px] sm:items-center sm:p-4">
+          <div className="max-h-[92dvh] w-full max-w-md overflow-y-auto rounded-t-2xl border border-[#E5E5E0] bg-white p-5 pb-[calc(20px+env(safe-area-inset-bottom))] shadow-2xl sm:rounded-xl sm:p-6">
             <ReceiptView receipt={selectedReceipt} onDone={() => setSelectedReceipt(null)} />
           </div>
         </div>

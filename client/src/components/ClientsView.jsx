@@ -52,20 +52,20 @@ export default function ClientsView({ clients, onSelectClient, onRefresh, onNewL
 
   return (
     <section className="overflow-hidden rounded-xl border border-[#E5E5E0] bg-white">
-      <div className="flex flex-col justify-between gap-3 border-b border-[#E5E5E0] px-5 py-3.5 md:flex-row md:items-center">
+      <div className="flex flex-col justify-between gap-2.5 border-b border-[#E5E5E0] px-3.5 py-3 sm:px-5 sm:py-3.5 md:flex-row md:items-center">
         <div className="relative w-full md:w-72">
-          <Search className="pointer-events-none absolute left-3 top-2.5 h-3.5 w-3.5 text-[#9CA3AF]" />
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#9CA3AF] sm:h-3.5 sm:w-3.5" />
           <input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Buscar cliente o teléfono..."
-            className="w-full rounded-lg border border-[#E5E5E0] bg-[#FAF9F6] py-1.5 pl-8 pr-3 text-xs text-[#111827] placeholder-[#9CA3AF] focus:border-[#111827] focus:bg-white focus:outline-none"
+            className="w-full rounded-lg border border-[#E5E5E0] bg-[#FAF9F6] py-2 pl-9 pr-3 text-sm text-[#111827] placeholder-[#9CA3AF] focus:border-[#111827] focus:bg-white focus:outline-none sm:py-1.5 sm:pl-8 sm:text-xs"
           />
         </div>
         <button
           type="button"
           onClick={() => setShowCreate((v) => !v)}
-          className="inline-flex items-center gap-1.5 rounded-lg bg-[#111827] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#1F2937]"
+          className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#111827] px-3.5 py-2.5 text-xs font-medium text-white hover:bg-[#1F2937] sm:py-2"
         >
           <Plus className="h-3.5 w-3.5" />
           Registrar cliente
@@ -123,80 +123,140 @@ export default function ClientsView({ clients, onSelectClient, onRefresh, onNewL
         </div>
       )}
 
-      <div className="overflow-x-auto">
+      <div>
         {filtered.length === 0 ? (
           <div className="py-12 text-center text-xs text-[#6B7280]">
             No hay clientes registrados todavía.
           </div>
         ) : (
-          <table className="w-full text-left text-sm">
-            <thead className="border-b border-[#E5E5E0] bg-[#FAF9F6] text-[11px] uppercase tracking-wider text-[#6B7280]">
-              <tr>
-                <th className="px-5 py-3 font-medium">Cliente</th>
-                <th className="px-4 py-3 font-medium">Teléfono</th>
-                <th className="px-4 py-3 text-right font-medium">Préstamos</th>
-                <th className="px-4 py-3 text-right font-medium">Total Prestado</th>
-                <th className="px-4 py-3 text-right font-medium">Deuda Actual</th>
-                <th className="px-5 py-3 text-right font-medium">Acciones</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-[#E5E5E0]">
+          <>
+            {/* Vista móvil en tarjetas */}
+            <div className="divide-y divide-[#E5E5E0] md:hidden">
               {filtered.map((c) => (
-                <tr key={c.id} className="transition hover:bg-[#FAF9F6]">
-                  <td className="px-5 py-3.5">
-                    <button
-                      type="button"
-                      onClick={() => onSelectClient(c.id)}
-                      className="text-left font-medium text-[#111827] hover:underline"
-                    >
-                      {c.name}
-                    </button>
-                    {c.notes && <div className="text-[11px] text-[#6B7280]">{c.notes}</div>}
-                  </td>
-                  <td className="num px-4 py-3.5 text-xs text-[#4B5563]">
-                    {c.phone || '—'}
-                  </td>
-                  <td className="num px-4 py-3.5 text-right text-xs text-[#4B5563]">
-                    {c.loans_count} ({c.active_loans} act.)
-                  </td>
-                  <td className="num px-4 py-3.5 text-right text-xs text-[#4B5563]">
-                    {formatMoney(c.total_lent)}
-                  </td>
-                  <td className="num px-4 py-3.5 text-right text-sm font-semibold text-[#111827]">
-                    {formatMoney(c.total_debt)}
-                  </td>
-                  <td className="px-5 py-3.5 text-right">
-                    <div className="inline-flex items-center gap-1.5">
-                      <button
-                        type="button"
-                        onClick={() => onNewLoanForClient(c.id)}
-                        className="rounded-md bg-[#111827] px-2.5 py-1 text-xs font-medium text-white hover:bg-[#1F2937]"
-                      >
-                        Prestar
-                      </button>
+                <div key={c.id} className="p-4">
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="min-w-0">
                       <button
                         type="button"
                         onClick={() => onSelectClient(c.id)}
-                        className="rounded-md border border-[#D4D4CE] bg-white px-2.5 py-1 text-xs font-medium text-[#374151] hover:bg-[#F7F7F5]"
+                        className="block truncate text-left text-[15px] font-semibold text-[#111827] active:underline"
                       >
-                        Perfil
+                        {c.name}
                       </button>
-                      {c.loans_count === 0 && (
+                      <div className="num mt-0.5 text-xs text-[#6B7280]">
+                        {c.phone || 'Sin teléfono'} · {c.loans_count} prést. ({c.active_loans} act.)
+                      </div>
+                      {c.notes && <div className="mt-0.5 text-[11px] text-[#6B7280]">{c.notes}</div>}
+                    </div>
+                    <div className="num shrink-0 text-right">
+                      <div className="text-[11px] text-[#6B7280]">Deuda actual</div>
+                      <div className="text-base font-bold text-[#111827]">
+                        {formatMoney(c.total_debt)}
+                      </div>
+                    </div>
+                  </div>
+                  <div className="mt-3 flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => onNewLoanForClient(c.id)}
+                      className="flex-1 rounded-lg bg-[#111827] py-2.5 text-xs font-semibold text-white active:bg-[#030712]"
+                    >
+                      Prestar
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => onSelectClient(c.id)}
+                      className="flex-1 rounded-lg border border-[#D4D4CE] bg-white py-2.5 text-xs font-semibold text-[#374151] active:bg-[#F7F7F5]"
+                    >
+                      Perfil
+                    </button>
+                    {c.loans_count === 0 && (
+                      <button
+                        type="button"
+                        onClick={() => handleDelete(c)}
+                        title="Eliminar cliente"
+                        className="rounded-lg border border-[#FECACA] bg-[#FEF2F2] p-2.5 text-[#B91C1C]"
+                      >
+                        <Trash2 className="h-4 w-4" />
+                      </button>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Vista escritorio en tabla */}
+            <div className="hidden overflow-x-auto md:block">
+              <table className="w-full text-left text-sm">
+                <thead className="border-b border-[#E5E5E0] bg-[#FAF9F6] text-[11px] uppercase tracking-wider text-[#6B7280]">
+                  <tr>
+                    <th className="px-5 py-3 font-medium">Cliente</th>
+                    <th className="px-4 py-3 font-medium">Teléfono</th>
+                    <th className="px-4 py-3 text-right font-medium">Préstamos</th>
+                    <th className="px-4 py-3 text-right font-medium">Total Prestado</th>
+                    <th className="px-4 py-3 text-right font-medium">Deuda Actual</th>
+                    <th className="px-5 py-3 text-right font-medium">Acciones</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#E5E5E0]">
+                  {filtered.map((c) => (
+                    <tr key={c.id} className="transition hover:bg-[#FAF9F6]">
+                      <td className="px-5 py-3.5">
                         <button
                           type="button"
-                          onClick={() => handleDelete(c)}
-                          title="Eliminar cliente"
-                          className="rounded-md p-1 text-[#9CA3AF] hover:bg-[#FEF2F2] hover:text-[#B91C1C]"
+                          onClick={() => onSelectClient(c.id)}
+                          className="text-left font-medium text-[#111827] hover:underline"
                         >
-                          <Trash2 className="h-3.5 w-3.5" />
+                          {c.name}
                         </button>
-                      )}
-                    </div>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+                        {c.notes && <div className="text-[11px] text-[#6B7280]">{c.notes}</div>}
+                      </td>
+                      <td className="num px-4 py-3.5 text-xs text-[#4B5563]">
+                        {c.phone || '—'}
+                      </td>
+                      <td className="num px-4 py-3.5 text-right text-xs text-[#4B5563]">
+                        {c.loans_count} ({c.active_loans} act.)
+                      </td>
+                      <td className="num px-4 py-3.5 text-right text-xs text-[#4B5563]">
+                        {formatMoney(c.total_lent)}
+                      </td>
+                      <td className="num px-4 py-3.5 text-right text-sm font-semibold text-[#111827]">
+                        {formatMoney(c.total_debt)}
+                      </td>
+                      <td className="px-5 py-3.5 text-right">
+                        <div className="inline-flex items-center gap-1.5">
+                          <button
+                            type="button"
+                            onClick={() => onNewLoanForClient(c.id)}
+                            className="rounded-md bg-[#111827] px-2.5 py-1 text-xs font-medium text-white hover:bg-[#1F2937]"
+                          >
+                            Prestar
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => onSelectClient(c.id)}
+                            className="rounded-md border border-[#D4D4CE] bg-white px-2.5 py-1 text-xs font-medium text-[#374151] hover:bg-[#F7F7F5]"
+                          >
+                            Perfil
+                          </button>
+                          {c.loans_count === 0 && (
+                            <button
+                              type="button"
+                              onClick={() => handleDelete(c)}
+                              title="Eliminar cliente"
+                              className="rounded-md p-1 text-[#9CA3AF] hover:bg-[#FEF2F2] hover:text-[#B91C1C]"
+                            >
+                              <Trash2 className="h-3.5 w-3.5" />
+                            </button>
+                          )}
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </>
         )}
       </div>
     </section>
