@@ -166,8 +166,8 @@ export default function LoanDetailModal({ loanId, onClose, onUpdated }) {
     'w-full rounded-lg border border-[#D4D4CE] bg-white px-2.5 py-1.5 text-xs text-[#111827] focus:border-[#111827] focus:outline-none';
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center bg-[#111827]/35 p-0 backdrop-blur-[2px] sm:items-center sm:p-4">
-      <div className="max-h-[92dvh] w-full max-w-4xl overflow-y-auto rounded-t-2xl border border-[#E5E5E0] bg-white pb-[env(safe-area-inset-bottom)] shadow-xl sm:rounded-xl sm:pb-0">
+    <div className="fixed inset-0 z-50 flex items-end justify-center overflow-hidden bg-[#111827]/35 p-0 backdrop-blur-[2px] sm:items-center sm:p-4">
+      <div className="max-h-[92dvh] w-full max-w-4xl overflow-y-auto overflow-x-hidden rounded-t-2xl border border-[#E5E5E0] bg-white pb-[env(safe-area-inset-bottom)] shadow-xl sm:rounded-xl sm:pb-0">
         <div className="sticky top-0 z-10 flex items-start justify-between border-b border-[#E5E5E0] bg-white px-4 py-3.5 sm:px-6 sm:py-4">
           <div>
             <h2 className="text-base font-semibold text-[#111827]">{detail.client_name}</h2>

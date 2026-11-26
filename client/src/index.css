@@ -7,11 +7,21 @@
     font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
     -webkit-tap-highlight-color: transparent;
     -webkit-text-size-adjust: 100%;
+    overflow-x: clip;
+    overscroll-behavior-x: none;
   }
 
   button {
     cursor: pointer;
     touch-action: manipulation;
+  }
+
+  input,
+  select,
+  textarea {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
   }
 
   /* Evita el zoom automático de Safari en iPhone al tocar campos */

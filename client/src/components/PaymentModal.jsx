@@ -70,25 +70,25 @@ export default function PaymentModal({ loan, onClose, onSaved }) {
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center bg-[#111827]/35 p-0 backdrop-blur-[2px] sm:items-center sm:p-4">
-      <div className="max-h-[92dvh] w-full max-w-md overflow-y-auto rounded-t-2xl border border-[#E5E5E0] bg-white pb-[env(safe-area-inset-bottom)] shadow-xl sm:rounded-xl sm:pb-0">
-        <div className="sticky top-0 z-10 flex items-center justify-between border-b border-[#E5E5E0] bg-white px-4 py-3.5 sm:px-6 sm:py-4">
-          <div>
+    <div className="fixed inset-0 z-50 flex items-end justify-center overflow-hidden bg-[#111827]/35 p-0 backdrop-blur-[2px] sm:items-center sm:p-4">
+      <div className="max-h-[92dvh] w-full max-w-md overflow-y-auto overflow-x-hidden rounded-t-2xl border border-[#E5E5E0] bg-white pb-[env(safe-area-inset-bottom)] shadow-xl sm:rounded-xl sm:pb-0">
+        <div className="sticky top-0 z-10 flex items-center justify-between gap-2 border-b border-[#E5E5E0] bg-white px-4 py-3.5 sm:px-6 sm:py-4">
+          <div className="min-w-0">
             <h2 className="text-base font-semibold text-[#111827]">
               {receipt ? 'Recibo generado' : 'Registrar abono'}
             </h2>
-            <p className="text-xs text-[#6B7280]">{loan.client_name}</p>
+            <p className="truncate text-xs text-[#6B7280]">{loan.client_name}</p>
           </div>
           <button
             type="button"
             onClick={receipt ? onSaved : onClose}
-            className="rounded-md p-1.5 text-[#6B7280] hover:bg-[#F3F4F6] hover:text-[#111827]"
+            className="shrink-0 rounded-md p-1.5 text-[#6B7280] hover:bg-[#F3F4F6] hover:text-[#111827]"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
-        <div className="p-6">
+        <div className="p-4 sm:p-6">
           {receipt ? (
             <ReceiptView receipt={receipt} onDone={onSaved} />
           ) : (
@@ -108,8 +108,8 @@ export default function PaymentModal({ loan, onClose, onSaved }) {
                 )}
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
-                <div>
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <div className="min-w-0">
                   <div className="mb-1.5 flex items-center justify-between">
                     <label className="text-xs font-medium text-[#374151]">
                       Monto (C$)

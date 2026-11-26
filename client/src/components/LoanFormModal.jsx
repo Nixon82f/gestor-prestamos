@@ -109,26 +109,26 @@ export default function LoanFormModal({ clients, preselectedClientId = '', onClo
   }
 
   const inputCls =
-    'w-full rounded-lg border border-[#D4D4CE] bg-white px-3 py-2 text-sm text-[#111827] placeholder-[#9CA3AF] focus:border-[#111827] focus:outline-none transition';
+    'block w-full min-w-0 max-w-full rounded-lg border border-[#D4D4CE] bg-white px-3 py-2 text-sm text-[#111827] placeholder-[#9CA3AF] focus:border-[#111827] focus:outline-none transition';
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center bg-[#111827]/35 p-0 backdrop-blur-[2px] sm:items-center sm:p-4">
-      <div className="max-h-[92dvh] w-full max-w-xl overflow-y-auto rounded-t-2xl border border-[#E5E5E0] bg-white pb-[env(safe-area-inset-bottom)] shadow-xl sm:rounded-xl sm:pb-0">
-        <div className="sticky top-0 z-10 flex items-center justify-between border-b border-[#E5E5E0] bg-white px-4 py-3.5 sm:px-6 sm:py-4">
-          <div>
+    <div className="fixed inset-0 z-50 flex items-end justify-center overflow-hidden bg-[#111827]/35 p-0 backdrop-blur-[2px] sm:items-center sm:p-4">
+      <div className="max-h-[92dvh] w-full max-w-xl overflow-y-auto overflow-x-hidden rounded-t-2xl border border-[#E5E5E0] bg-white pb-[env(safe-area-inset-bottom)] shadow-xl sm:rounded-xl sm:pb-0">
+        <div className="sticky top-0 z-10 flex items-center justify-between gap-2 border-b border-[#E5E5E0] bg-white px-4 py-3.5 sm:px-6 sm:py-4">
+          <div className="min-w-0">
             <h2 className="text-base font-semibold text-[#111827]">Registrar préstamo</h2>
             <p className="text-xs text-[#6B7280]">Define las condiciones iniciales y revisa el cálculo.</p>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-md p-1.5 text-[#6B7280] hover:bg-[#F3F4F6] hover:text-[#111827]"
+            className="shrink-0 rounded-md p-1.5 text-[#6B7280] hover:bg-[#F3F4F6] hover:text-[#111827]"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-5 p-6">
+        <form onSubmit={handleSubmit} className="space-y-4 p-4 sm:space-y-5 sm:p-6">
           {/* Selección de cliente sin datalist */}
           <div>
             <div className="mb-1.5 flex items-center justify-between">
@@ -320,8 +320,8 @@ export default function LoanFormModal({ clients, preselectedClientId = '', onClo
               </div>
             </div>
           ) : (
-            <div className="rounded-lg border border-[#E5E5E0] bg-[#FAF9F6] p-4">
-              <div className="mb-3 flex gap-4 text-xs">
+            <div className="rounded-lg border border-[#E5E5E0] bg-[#FAF9F6] p-3.5 sm:p-4">
+              <div className="mb-3 flex flex-wrap gap-x-4 gap-y-2 text-xs">
                 <label className="flex cursor-pointer items-center gap-1.5 text-[#374151]">
                   <input
                     type="radio"
